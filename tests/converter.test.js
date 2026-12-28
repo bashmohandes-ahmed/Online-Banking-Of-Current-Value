@@ -1,4 +1,4 @@
-// Run: node --test tests/
+// Run: node --test tests/converter.test.js
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
