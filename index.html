@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="محول عملات عربي بين الجنيه المصري والدولار واليورو والدرهم بأسعار ثابتة للتجربة">
   <title>محول العملات</title>
   <style>
     body {
       font-family: 'Arial', sans-serif;
-      background-color: #f2f2f2;
+      background-color: #f3ead9;
       direction: rtl;
       text-align: center;
     }
     .container {
-      background-color: white;
+      background-color: #fdf6e9;
       border-radius: 10px;
       padding: 20px;
       margin: 50px auto;
@@ -20,7 +22,7 @@
       box-shadow: 0 0 15px rgba(0,0,0,0.1);
     }
     h1 {
-      color: #333;
+      color: #4a3421;
     }
     label, select, input {
       display: block;
@@ -29,11 +31,14 @@
       font-size: 16px;
       padding: 8px;
       border-radius: 5px;
-      border: 1px solid #ccc;
+      border: 1px solid #c9b18c;
+      background-color: #fffaf0;
+      color: #3d2c1e;
+      box-sizing: border-box;
     }
     button {
-      background-color: #4CAF50;
-      color: white;
+      background-color: #2e7d4f;
+      color: #fdf6e9;
       padding: 10px;
       font-size: 18px;
       border: none;
@@ -42,12 +47,24 @@
       cursor: pointer;
     }
     button:hover {
-      background-color: #45a049;
+      background-color: #256b43;
     }
     #result {
       margin-top: 20px;
       font-size: 20px;
-      color: #222;
+      color: #3d2c1e;
+      min-height: 1.4em;
+    }
+    #swap {
+      background-color: #e8dcc0;
+      color: #4a3421;
+      margin-bottom: 10px;
+    }
+    #swap:hover { background-color: #dcc9a3; }
+    .note { color: #7a6a55; font-size: 13px; }
+    :focus-visible { outline: 3px solid #b3541e; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
     }
   </style>
 </head>
