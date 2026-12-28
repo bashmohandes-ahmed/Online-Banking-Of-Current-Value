@@ -57,7 +57,7 @@
     <h1>محول العملات</h1>
 
     <label for="amount">المبلغ:</label>
-    <input type="number" id="amount" placeholder="أدخل المبلغ">
+    <input type="number" id="amount" placeholder="أدخل المبلغ" min="0" step="any" inputmode="decimal">
 
     <label for="from">من:</label>
     <select id="from">
@@ -75,35 +75,49 @@
       <option value="AED">درهم إماراتي</option>
     </select>
 
-    <button onclick="convert()">تحويل</button>
+    <button type="button" id="swap" onclick="swap()" aria-label="تبديل العملتين">⇅ تبديل</button>
+    <button type="button" onclick="convert()">تحويل</button>
 
-    <div id="result"></div>
+    <div id="result" role="status" aria-live="polite"></div>
+    <p class="note">أسعار ثابتة للتجربة فقط — ليست أسعار سوق لحظية.</p>
   </div>
 
+  <script src="js/converter.js"></script>
   <script>
-    const rates = {
-      "USD": 50,
-      "EUR": 55,
-      "AED": 13,
-      "EGP": 1
-    };
+    const fmt = new Intl.NumberFormat('ar-EG', {
+      minimumFractionDigits: 2, maximumFractionDigits: 2
+    });
 
     function convert() {
-      const amount = parseFloat(document.getElementById("amount").value);
+      const amount = document.getElementById("amount").value;
       const from = document.getElementById("from").value;
       const to = document.getElementById("to").value;
+      const out = document.getElementById("result");
+      const r = Converter.convert(amount, from, to);
 
-      if (isNaN(amount) || amount <= 0) {
-        document.getElementById("result").innerText = "❌ أدخل مبلغًا صحيحًا.";
+      if (!r.ok) {
+        out.innerText = "❌ أدخل مبلغًا صحيحًا أكبر من صفر.";
         return;
       }
-
-      const inEGP = amount * rates[from];       // تحويل إلى الجنيه
-      const result = inEGP / rates[to];         // تحويل من الجنيه للعملة المطلوبة
-
-      document.getElementById("result").innerText =
-        `💱 ${amount} ${from} = ${result.toFixed(2)} ${to}`;
+      out.innerText =
+        `💱 ${fmt.format(Number(amount))} ${from} = ${fmt.format(r.value)} ${to}` +
+        `  (1 ${from} = ${fmt.format(Converter.rateFor(from, to))} ${to})`;
     }
+
+    function swap() {
+      const from = document.getElementById("from");
+      const to = document.getElementById("to");
+      [from.value, to.value] = [to.value, from.value];
+      convert();
+    }
+
+    // Live conversion as the user types / changes currency.
+    for (const id of ["amount", "from", "to"]) {
+      document.getElementById(id).addEventListener("input", convert);
+    }
+    document.getElementById("amount").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") convert();
+    });
   </script>
 
 </body>
